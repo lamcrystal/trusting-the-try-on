@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AR Try-On (live camera)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400..800&family=Libre+Franklin:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 
 /* VOICE: a shipped-looking eyewear try-on on a laptop, shown as a critique tool for a class presentation.
@@ -15,12 +15,12 @@
    HIERARCHY: 1 the face, 2 the status readout, 3 frames + fit, 4 adjust, 5 demo simulation. Design notes sit below the fold. */
 :root{color-scheme:light;
 --bg:#f4f2ee;--panel:#ffffff;--ink:#16171b;--mute:#6a6a72;--line:#e3e0da;--soft:#efece6;--accent:#e8441f;--accentsoft:#fde6df;
---good:#0f8a5f;--warn:#b86e00;--bad:#d63a1c;--mono:Inter,system-ui,sans-serif}
+--good:#0f8a5f;--warn:#b86e00;--bad:#d63a1c;--mono:"Libre Franklin",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;margin:0;line-height:1;text-wrap:balance}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;margin:0;line-height:1;text-wrap:balance}
 button,input{font-family:inherit}
 button:focus-visible,input:focus-visible,summary:focus-visible,label:focus-within,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .mono{font:500 11.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
@@ -41,7 +41,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible,label:focus-withi
 .why{font:400 13px/1.5 var(--mono);color:var(--ink);min-height:62px;border-left:2px solid var(--accent);padding-left:12px}
 .shop{display:grid;gap:12px;margin-top:6px}
 .shop .links{display:flex;gap:18px;font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#1f4fd8}
-.btn{border:0;border-radius:999px;font:600 14px Inter,sans-serif;min-height:40px;padding:0 18px;cursor:pointer}
+.btn{border:0;border-radius:999px;font:600 14px "Libre Franklin",sans-serif;min-height:40px;padding:0 18px;cursor:pointer}
 .btn.blue{background:#1f4fd8;color:#fff;font-size:16px;min-height:46px}
 .btn.line{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .btn.line:hover:not(:disabled){border-color:var(--mute)}
@@ -68,7 +68,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible,label:focus-withi
 .pill{position:absolute;left:14px;top:14px;background:rgba(14,14,16,.78);color:#f3f1ec;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:6px 11px;border-radius:999px;backdrop-filter:blur(6px)}
 .hint{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.92);color:#121214;font-size:12px;padding:5px 12px;border-radius:999px;white-space:nowrap}
 .banner{position:absolute;left:14px;right:14px;top:52px;background:rgba(14,14,16,.9);color:#fff;border-radius:14px;padding:10px 12px;font-size:13.5px;line-height:1.35;display:flex;gap:10px;align-items:center;justify-content:space-between}
-.banner button{flex:none;border:0;border-radius:999px;background:#fff;color:#121214;font:600 13px Inter,sans-serif;padding:0 14px;min-height:36px;cursor:pointer}
+.banner button{flex:none;border:0;border-radius:999px;background:#fff;color:#121214;font:600 13px "Libre Franklin",sans-serif;padding:0 14px;min-height:36px;cursor:pointer}
 .guide{position:absolute;left:50%;top:41%;width:46%;aspect-ratio:3/4;transform:translate(-50%,-50%);border:2px dashed rgba(255,255,255,.9);border-radius:50%;animation:pulse 1s ease-in-out infinite;pointer-events:none}
 @keyframes pulse{50%{opacity:.35;transform:translate(-50%,-50%) scale(1.04)}}
 
@@ -76,7 +76,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible,label:focus-withi
 .side{background:var(--panel);border-left:1px solid var(--line);padding:18px 26px 16px;display:flex;flex-direction:column;gap:6px;height:100dvh;overflow:auto;min-height:640px}
 .hd{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .seg{display:inline-flex;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px}
-.seg button{border:0;background:transparent;color:var(--ink);font:600 13px Inter,sans-serif;padding:0 13px;min-height:34px;border-radius:999px;cursor:pointer}
+.seg button{border:0;background:transparent;color:var(--ink);font:600 13px "Libre Franklin",sans-serif;padding:0 13px;min-height:34px;border-radius:999px;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .side>*{flex-shrink:0}
 .side h2{font-size:26px;font-weight:700;text-transform:uppercase;letter-spacing:-.005em}
@@ -91,7 +91,7 @@ fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
 .r>.val{font:500 12px var(--mono);text-align:right;color:var(--ink)}
 .r>.ctl{grid-column:2/-1}
 .ctl{display:flex;flex-wrap:wrap;gap:6px}
-.chip{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;font:500 13px Inter,sans-serif;min-height:34px;padding:0 11px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;font:500 13px "Libre Franklin",sans-serif;min-height:34px;padding:0 11px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .chip:hover{border-color:var(--mute)}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .sw{width:28px;height:28px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);background:var(--c);cursor:pointer;padding:0;margin:3px}
@@ -107,7 +107,7 @@ input[type=range]{width:100%;accent-color:var(--accent);min-height:26px;margin:0
 .foot a{margin-left:auto;color:var(--mute);font:500 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
 .foot a:hover{color:var(--ink)}
 .fine{font:400 11px/1.5 var(--mono);color:#6f6f78;margin:0}
-.switch{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;color:var(--mute);text-transform:none;letter-spacing:0;font-family:Inter,sans-serif}
+.switch{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;color:var(--mute);text-transform:none;letter-spacing:0;font-family:"Libre Franklin",sans-serif}
 .switch input{width:16px;height:16px;accent-color:var(--accent)}
 
 @media(max-height:780px){
@@ -142,21 +142,21 @@ input[type=range]{width:100%;accent-color:var(--accent);min-height:26px;margin:0
 .try ol{margin:0;padding-left:20px;color:var(--mute)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 /* plain product typography: no techy caps */
-.mono,.spec,.bar>span,.sec,.r>.lbl,.r>label.lbl,.lock,.pill,.tag,.list small,.ticks,.note,.why,.legend,.foot a,.cap{text-transform:none!important;letter-spacing:0!important;font-family:Inter,system-ui,sans-serif!important}
+.mono,.spec,.bar>span,.sec,.r>.lbl,.r>label.lbl,.lock,.pill,.tag,.list small,.ticks,.note,.why,.legend,.foot a,.cap{text-transform:none!important;letter-spacing:0!important;font-family:"Libre Franklin",system-ui,sans-serif!important}
 .meta h1{text-transform:none;font-size:clamp(28px,3vw,44px);letter-spacing:-.02em;line-height:1.02}
 .spec{font-size:13px;line-height:1.5;color:var(--mute)}
 .sec{font-size:13px;font-weight:700;color:var(--ink);margin-top:6px}
 .r>.lbl,.r>label.lbl{font-size:13px;font-weight:500;color:var(--mute)}
-.bar>span{font-size:12.5px}.bar>em{font-family:Inter,sans-serif;font-size:12.5px;font-weight:600}
+.bar>span{font-size:12.5px}.bar>em{font-family:"Libre Franklin",sans-serif;font-size:12.5px;font-weight:600}
 .why{font-size:13.5px;border-left-color:var(--accent)}
 .note{font-size:12.5px}.ticks{font-size:11.5px}.legend{font-size:12px;line-height:1.5}
-.cap{font-family:"Space Grotesk",Inter,sans-serif!important;font-size:22px;font-weight:700}
+.cap{font-family:Newsreader,Georgia,serif!important;font-size:22px;font-weight:700}
 .side h2{text-transform:none;font-size:24px}
 .mono{font-size:12px}
 .panel h2{text-transform:none}
 
 .gbox{margin-top:8px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:8px}
-.grow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;font:400 12.5px/1.45 Inter,sans-serif;color:var(--mute)}
+.grow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;font:400 12.5px/1.45 "Libre Franklin",sans-serif;color:var(--mute)}
 .grow b{color:var(--ink);font-weight:600}
 .chip[aria-pressed=true]{}
 
@@ -167,6 +167,21 @@ input[type=range]{width:100%;accent-color:var(--accent);min-height:26px;margin:0
 #buyWrap .gbox{margin-top:0;padding:8px 10px;gap:6px}
 #buyWrap .grow{font-size:12px;gap:8px}#buyWrap .grow .chip{min-height:28px;padding:0 9px;font-size:12px}
 #saved .chip{min-height:28px;font-size:12px;padding:0 9px}
+
+/* phone: small camera stays pinned at the top, controls scroll underneath */
+@media(max-width:700px){
+ body{overflow-x:hidden}
+ .studio{display:flex;flex-direction:column;height:auto;min-height:0}
+ .view{display:contents}
+ .stagewrap{position:sticky;top:0;z-index:20;width:100%;height:38dvh;min-height:0;max-height:none;aspect-ratio:auto;display:flex;justify-content:center;align-items:center;padding:8px 0;background:#f3f0ea;border-bottom:1px solid var(--line)}
+ .stage{width:auto;height:100%;aspect-ratio:4/5;border-radius:16px;box-shadow:0 8px 20px -12px rgba(0,0,0,.5)}
+ .stagewrap{order:0}
+ .meta{order:1;position:static;width:auto;margin:0;padding:16px 18px 6px;background:#f3f0ea}
+ .meta h1{font-size:34px}
+ .side{order:2;padding:14px 18px 28px;border-top:0}
+ .side h2{display:block;font-size:26px}
+ .fine{display:block}
+}
 
 .glasses{transition:opacity .2s!important}
 .bar em{white-space:nowrap}
