@@ -288,13 +288,13 @@ input[type=range]{width:100%;accent-color:var(--accent);min-height:26px;margin:0
 
 <section class="band" id="notes"><div class="panel good">
   <span class="tag">How this works</span>
-  <h2>What's real in this version</h2>
+  <h2 id="nTitle">What's real in this version</h2>
   <p>This page uses real face tracking on your camera. The glasses are 3D objects fitted to the landmarks it finds, so they follow your head at any angle. No photos of models are involved.</p>
   <ul class="list">
-    <li><div><h3>Visibility of system status</h3><small>Nielsen #1</small></div><p>The Fit, Light and Tracking bars are measured live: image brightness, how much your face is moving, how far you've turned and how big your face is in the frame. When something is off, the page says why.</p></li>
-    <li><div><h3>User control and freedom</h3><small>Nielsen #3</small></div><p>Move the frames down your nose, tilt them to suit your face. In the Typical try-on view these controls are missing, as in the real app.</p></li>
+    <li><div><h3>Visibility of system status</h3><small>Nielsen #1</small></div><p id="nStatus">The Fit, Light and Tracking bars are measured live: image brightness, how much your face is moving, how far you've turned and how big your face is in the frame. When something is off, the page says why.</p></li>
+    <li><div><h3>User control and freedom</h3><small>Nielsen #3</small></div><p id="nControl">Slide Height on nose to wear the frames higher or lower, and open More adjustments to straighten them. In the Typical try-on view these controls are missing, as in the real app.</p></li>
     <li><div><h3>Control over your data</h3><small>Ethics</small></div><p>Nothing is uploaded. The camera feed is processed in your browser and stops when you press Stop.</p></li>
-    <li><div><h3>Emerging technology limits</h3><small>Course discussion</small></div><p>A flat camera image gives only an estimate of depth. The far side of the face is guessed when you turn, low light hides your face edges, and fast movement breaks tracking. The readouts show those limits instead of hiding them.</p></li>
+    <li><div><h3>Emerging technology limits</h3><small>Course discussion</small></div><p id="nLimits">A flat camera image gives only an estimate of depth. The far side of the face is guessed when you turn, low light hides your face edges, and fast movement breaks tracking. The readouts show those limits instead of hiding them.</p></li>
   </ul>
 </div></section>
 
@@ -475,6 +475,11 @@ function render(){
   $('fitRow').hidden=false;$('fitNote').hidden=false;
   $('adjWrap').hidden=bad;
   renderBuy();
+  if(!window.__N){window.__N={s:$('nStatus').textContent,l:$('nLimits').textContent,c:$('nControl').textContent,t:$('nTitle').textContent}}
+  $('nTitle').textContent=bad?'What\u2019s real in the Typical try-on view':'What\u2019s real in the Improved view';
+  $('nStatus').textContent=bad?'Hidden in this view. Light, movement, turn and face size are still measured underneath, but nothing is shown, so a guess looks like a good result. Switch to Improved to see them.':window.__N.s;
+  $('nLimits').textContent=bad?'A flat camera image gives only an estimate of depth. The far side of the face is still guessed when you turn, low light still hides your face edges, and fast movement still breaks tracking. This view doesn\u2019t tell you.':window.__N.l;
+  $('nControl').textContent=bad?'Missing in this view: you can\u2019t move the frames, tilt them or choose a different fit, as in the real app. Switch to Improved to see these controls.':window.__N.c;
   $('wear').value=Math.round(S.wear*100);$('tilt').value=S.tilt;
   $('wearVal').textContent=S.wear===0?'Default':S.wear<0?'Higher':'Lower';$('tiltVal').textContent=S.tilt===0?'Straight':'Tilted '+Math.abs(S.tilt)+'°';
   $('wearNote').textContent=bad?'Frames are locked where the app puts them. If you wear glasses lower on your nose, you can’t see that look.':(S.wear<=-.5?'Pushed up: the top of the frames touches your eyebrows.':S.wear>=.6?'Low on your nose: you may look over the top of the frames. Smaller, narrower frames suit this.':S.wear>=.15?'A little lower on your nose: the lenses still cover your eyes.':'Move Height on nose to wear the glasses higher or lower. Open More adjustments if you need to straighten them.');
