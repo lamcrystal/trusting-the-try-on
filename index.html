@@ -466,7 +466,7 @@ function render(){
   if(gl.dataset.k!==S.style){gl.innerHTML=framesHTML(S.style);gl.dataset.k=S.style}
   setPressed('[data-st]','st',S.style);setPressed('[data-c]','c',S.color);setPressed('[data-l]','l',S.lens);
   $('title').textContent=STYLES[S.style].name;
-  $('spec').innerHTML=bad?'Typical try-on<br>'+SIZES_A[S.bsize].name+' size · High bridge fit only':esc(COLORS[S.color].name)+' · '+esc(LENSES[S.lens].name)+' lenses<br>'+esc(FITNAME[S.fit])+' fit · '+SIZES[S.fsize].name+' size';
+  $('spec').innerHTML=bad?esc(COLORS[S.color].name)+' · '+esc(LENSES[S.lens].name)+' lenses<br>'+SIZES_A[S.bsize].name+' size · High bridge':esc(COLORS[S.color].name)+' · '+esc(LENSES[S.lens].name)+' lenses<br>'+esc(FITNAME[S.fit])+' fit · '+SIZES[S.fsize].name+' size';
   document.querySelectorAll('#fits [data-fit]').forEach(b=>{const f=b.dataset.fit;b.hidden=bad&&f!=='high';b.classList.toggle('cur',bad);if(bad)b.removeAttribute('aria-pressed');else b.setAttribute('aria-pressed',String(S.fit===f))});
   $('fitNote').textContent=bad?'One fit option, no explanation of who it suits, and the frames can’t be moved. Nothing tells you whether they will sit right.':({standard:'Standard: sits on most noses the way the frames were designed.',high:'High bridge: for a nose bridge that sits high between your eyes. The frames rest a little higher.',low:'Low bridge: for a flatter or lower nose bridge. The frames sit lower so the lenses line up with your eyes.'}[S.fit]);
   if($('sizes').dataset.m!==S.mode)buildSizes();setPressed('[data-sz]','sz',bad?S.bsize:S.fsize);
@@ -486,7 +486,7 @@ function render(){
   $('dotsBtn').setAttribute('aria-pressed',String(S.dots));
   $('go').disabled=false;
   const ld=$('load');if(S.tracker==='ready')ld.style.color='var(--good)';
-  if(bad){lastSig='';if(S.running)$('status').innerHTML='<div class="shop"><div class="links"><span>Size guide</span><span>Fit guide</span></div><button type="button" class="btn blue">Shop now</button></div>';$('banner').innerHTML=''}
+  if(bad){lastSig='';if(S.running)$('status').innerHTML='';$('banner').innerHTML=''}
   else lastSig='';
   if(!S.dots)dctx.clearRect(0,0,sw,sh);
   if(M.have)placeGlasses();
@@ -494,13 +494,15 @@ function render(){
 const SIZEHELP={s:'For narrower faces, or if you like a snug, smaller look.',m:'Fits most faces. A good place to start.',l:'For wider faces, or if you like a bolder look.'};
 const FITHELP={standard:'Sits on most noses the way the frames were designed.',high:'For a nose bridge that sits high between your eyes. The frames rest a little higher.',low:'For a flatter or lower nose bridge. The frames sit lower so the lenses line up with your eyes.'};
 function lookName(l){return STYLES[l.style].name+' · '+COLORS[l.color].name}
-function renderBuyNote(){if(S.mode==='bad')return;let n='Start the camera to see how reliable this fit is before you decide.';if(S.running){const k=conf();n='Fit confidence: '+k.label+' ('+k.c+'%). '+(k.c>=75?'Clear enough to judge the fit.':'Not reliable yet. Fix what the fit meter flags before you decide.')}if($('buyNote').textContent!==n)$('buyNote').textContent=n}
+function renderBuyNote(){if(S.mode==='bad'){if($('buyNote').textContent)$('buyNote').textContent='';return}let n='Start the camera to see how reliable this fit is before you decide.';if(S.running){const k=conf();n='Fit confidence: '+k.label+' ('+k.c+'%). '+(k.c>=75?'Clear enough to judge the fit.':'Not reliable yet. Fix what the fit meter flags before you decide.')}if($('buyNote').textContent!==n)$('buyNote').textContent=n}
 function renderBuy(){
-  const bad=S.mode==='bad';$('buyWrap').hidden=bad;if(bad)return;
+  const bad=S.mode==='bad';$('buyWrap').hidden=false;
   $('gSize').setAttribute('aria-expanded',String(S.guide==='size'));$('gFit').setAttribute('aria-expanded',String(S.guide==='fit'));
   $('gSize').setAttribute('aria-pressed',String(S.guide==='size'));$('gFit').setAttribute('aria-pressed',String(S.guide==='fit'));
   const g=$('guide');g.hidden=!S.guide;$('legend').style.display=S.guide?'none':'';
-  if(S.guide==='size'){
+  if(bad&&S.guide){
+    g.innerHTML=S.guide==='size'?'<p class="note" style="min-height:0">A table of measurements in millimetres. You compare it to your own face yourself.</p>':'<p class="note" style="min-height:0">A page to read. It asks whether your nose bridge sits above your pupils, and you work out the answer yourself. There is one fit option.</p>';
+  }else if(S.guide==='size'){
     g.innerHTML=Object.keys(SIZES).map(k=>`<div class="grow"><div><b>${esc(SIZES[k].name)}</b> <span>${esc(SIZEHELP[k])}</span></div><button type="button" class="chip" data-try-sz="${k}" aria-pressed="${S.fsize===k}">${S.fsize===k?'Trying':'Try'}</button></div>`).join('')+'<p class="note" style="min-height:0;margin-top:8px">A visual guide from your camera, not a measurement of your face. If you own glasses, compare with the numbers printed inside the arm.</p>';
   }else if(S.guide==='fit'){
     g.innerHTML=['standard','high','low'].map(k=>`<div class="grow"><div><b>${esc(FITNAME[k])}</b> <span>${esc(FITHELP[k])}</span></div><button type="button" class="chip" data-try-fit="${k}" aria-pressed="${S.fit===k}">${S.fit===k?'Trying':'Try'}</button></div>`).join('')+'<p class="note" style="min-height:0;margin-top:8px">Not sure which? Try each one. The frames move on your face, and the fit meter tells you if the view is clear enough to judge.</p>';
@@ -509,6 +511,7 @@ function renderBuy(){
   $('gSave').textContent=S.saved.some(l=>sameLook(l))?'Saved ✓':'Save this look';
   let n='Start the camera to see how reliable this fit is before you decide.';
   if(S.running){const k=conf();n='Fit confidence: '+k.label+' ('+k.c+'%). '+(k.c>=75?'Clear enough to judge the fit.':'Not reliable yet. Fix what the fit meter flags before you decide.')}
+  if(bad)n='';
   $('buyNote').textContent=n;$('shopMsg').textContent=S.shopMsg;
 }
 function curLook(){return{style:S.style,color:S.color,lens:S.lens,fsize:S.fsize,fit:S.fit}}
@@ -518,7 +521,7 @@ $('gFit').onclick=()=>{S.guide=S.guide==='fit'?null:'fit';render()};
 $('gSave').onclick=()=>{if(!S.saved.some(sameLook)){S.saved.push(curLook());if(S.saved.length>3)S.saved.shift()}render()};
 $('saved').addEventListener('click',e=>{const b=e.target.closest('[data-saved]');if(!b)return;Object.assign(S,S.saved[+b.dataset.saved]);S.shopMsg='';render()});
 $('guide').addEventListener('click',e=>{const a=e.target.closest('[data-try-sz]'),f=e.target.closest('[data-try-fit]');if(a)S.fsize=a.dataset.trySz;else if(f)S.fit=f.dataset.tryFit;else return;render()});
-$('shopGood').onclick=()=>{let m='Prototype: Shop now would add '+lookName(curLook())+', '+LENSES[S.lens].name.toLowerCase()+' lenses, '+FITNAME[S.fit]+' fit, '+SIZES[S.fsize].name+' size.';if(S.running){const k=conf();if(k.c<75)m+=' The fit reading is '+k.label.toLowerCase()+' right now, so check it again first.'}S.shopMsg=m;renderBuy()};
+$('shopGood').onclick=()=>{if(S.mode==='bad'){S.shopMsg='Prototype: Shop now would add '+lookName(curLook())+', '+LENSES[S.lens].name.toLowerCase()+' lenses, '+SIZES_A[S.bsize].name+' size, High bridge.';renderBuy();return}let m='Prototype: Shop now would add '+lookName(curLook())+', '+LENSES[S.lens].name.toLowerCase()+' lenses, '+FITNAME[S.fit]+' fit, '+SIZES[S.fsize].name+' size.';if(S.running){const k=conf();if(k.c<75)m+=' The fit reading is '+k.label.toLowerCase()+' right now, so check it again first.'}S.shopMsg=m;renderBuy()};
 $('moreBtn').onclick=()=>{S.more=!S.more;render()};
 $('mBad').onclick=()=>{if(S.mode!=='bad')S.fitGood=S.fit;S.mode='bad';S.fit='high';render()};
 $('mGood').onclick=()=>{if(S.mode==='bad')S.fit=S.fitGood||'standard';S.mode='good';render();updateStatus()};
