@@ -192,6 +192,21 @@ input[type=range]{width:100%;accent-color:var(--accent);min-height:26px;margin:0
  .fine{display:block}
 }
 
+#status:empty,#saved:empty,#buyNote:empty,#shopMsg:empty,#banner:empty{display:none!important}
+@media(max-width:700px){
+ .meta{gap:8px;padding-bottom:0}
+ .shop{gap:8px;margin-top:2px}
+ .legend{margin-top:4px}
+ .stage .start{padding:12px 10px;gap:6px;align-content:start;justify-content:center;overflow-y:auto}
+ .stage .start h2{font-size:17px;line-height:1.15}
+ .stage .start p{font-size:12.5px;line-height:1.4}
+ .stage .start .hm{display:none}
+ .stage .start .row2{margin-top:2px;gap:8px}
+ .stage .start .btn{min-height:40px;padding:0 18px;font-size:14px}
+ .stage .start .err:empty,.start .load:empty{display:none}
+ .stage .start .err{min-height:0;font-size:11.5px;line-height:1.35}
+}
+
 .glasses{transition:opacity .2s!important}
 .bar em{white-space:nowrap}
 .more{background:none;border:0;color:var(--mute);font:500 13px Inter,sans-serif;padding:6px 0;margin-top:2px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.more:hover{color:var(--ink)}
@@ -247,8 +262,8 @@ input[type=range]{width:100%;accent-color:var(--accent);min-height:26px;margin:0
         <span class="pill" id="pill">Camera off</span>
         <div id="banner"></div>
         <div class="start" id="start">
-          <h2>Try frames on live</h2>
-          <p>Allow your camera and the glasses will follow your face. Nothing leaves this device.</p>
+          <h2 id="startH">Try frames on live</h2>
+          <p id="startP"><span class="hm">Allow your camera and the glasses will follow your face. </span>Nothing leaves this device.</p>
           <div class="row2">
             <button type="button" class="btn primary" id="go">Start camera</button>
             <label class="btn line" for="file">Use a video file<input type="file" id="file" accept="video/*"></label>
@@ -489,6 +504,8 @@ function render(){
   $('tiltRow').hidden=!S.more;$('moreBtn').hidden=bad;$('moreBtn').setAttribute('aria-expanded',String(S.more));$('moreBtn').textContent=S.more?'Fewer adjustments ▴':'More adjustments ▾';
   $('legend').textContent=bad?'Same camera and face tracking underneath, and your camera still stays on this device. This view hides how reliable the fit is, as typical try-ons do.':'Real face tracking: your camera stays on this device and nothing is uploaded. Fit, light and tracking readouts come from what the camera actually sees.';
   $('fitRow').hidden=false;$('fitNote').hidden=false;
+  $('startH').textContent=bad?'Virtual try-on':'Try frames on live';
+  $('startP').innerHTML=bad?'See how these frames look on your face.':'<span class="hm">Allow your camera and the glasses will follow your face. </span>Nothing leaves this device.';
   $('adjWrap').hidden=bad;
   renderBuy();
   if(!window.__N){window.__N={s:$('nStatus').textContent,l:$('nLimits').textContent,c:$('nControl').textContent,t:$('nTitle').textContent}}
